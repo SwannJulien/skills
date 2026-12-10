@@ -79,6 +79,8 @@ If your agent has a code-review command, you may run it on the story's files as 
 
 Run lint and every test level, end-to-end included, as the agent instructions say — once, whatever build reported. Start the app if the end-to-end level needs it; if the instructions say to ask first, ask. Record the output. A failing check is blocking, even in another story's test.
 
+If everything passed, run `../build/scripts/fingerprint.sh <specs-root>` — in the build skill's folder, beside this skill's — and record the hash as the review document's **Fingerprint**: one hash of the code as you reviewed it, the specs folder left out. Build's close-out compares it with the code as it stands after the walkthrough, and skips its own reruns when nothing changed. Over a failing check, write `none`.
+
 ## Classify every finding
 
 | Kind | Meaning | Goes to |

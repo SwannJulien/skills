@@ -370,10 +370,13 @@ Recommended order. Tick when merged into the skills.
 - [ ] Mechanical checks: test-file hash, scenario-name grep, Status check (Part 3, §5) — build, plan
 - [ ] Send-back limit, escalate scenario disputes (Part 3, §6) — build, README
 - [ ] Context stamped with its commit, or README claim fixed (Part 3, §7) — spec template, README
-- [ ] Lightweight path for small changes (Part 3, §8) — spec
+- [x] Lightweight path for small changes (Part 3, §8) — new `quick` skill, spec
+  - Done 2026-11-11: `/quick` runs one small change in one session — eligibility checked from the code (one story, four scenarios at most, no design choice, test levels present, three questions at most), spec from the usual template, gate 1 with the scenarios shown in full, plan written in the same session, build as usual with the separate test-writer, no review stage, walkthrough. Same documents and layout as the full pipeline, so a change that outgrows it stops and continues under `/spec` or `/story`. Says when a change needs no spec at all. Spec's "Arguing back" points a small single story to it. Not yet run on a real change.
 - [ ] Smaller items (Part 2, §7)
   - Done 2026-10-25: interaction flow sketched in the proposal for front-end stories.
 - [x] One command per story (review of 2026-11-11) — new `story` skill
   - Done 2026-11-11: `/story US-NN` chains plan (subagent), build (main session) and review (fresh subagent per round, briefed with nothing about the build), answers the review's findings for two rounds at most, and stops only for a design choice, a spec problem, a command that needs leave, a check it cannot fix, or the walkthrough. Resumes from the story folder. No change to plan, build or review. Not yet run on a real story.
-  - Left, from the same review: close-out that skips the reruns when the diff is the one review approved (needs a commit or branch per story); review conditional on the story's risk.
+  - Left, from the same review: review conditional on the story's risk.
+- [x] Close-out reruns only when the code changed (review of 2026-11-11) — build, review
+  - Done 2026-11-11: `build/scripts/fingerprint.sh <specs-root>` hashes HEAD, uncommitted changes and untracked files, specs folder excluded. Build records `Verified at: <hash>` after each passing full run, review records **Fingerprint** in its document. At "walkthrough OK", build compares: same hash, nothing is re-verified or rerun; different or missing, the close-out is as before. No commit or branch by the agent — the user commits, by choice, to look at what was done.
 - [ ] Optional: `/retro` skill to mine a project's sessions after each feature

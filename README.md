@@ -250,9 +250,9 @@ required to record its own decisions and the alternatives it rejected.
 ### Setup
 
 Install all four as described in [Installing a skill](#installing-a-skill);
-they are meant to be used together. `story`, which chains the last three, is
-optional and must sit beside them: it finds their `SKILL.md` as siblings of its
-own folder. The first run in a new project writes
+they are meant to be used together. `story`, which chains the last three, and `quick`, the short path for a small
+change, are optional and must sit beside them: they find the other skills'
+files as siblings of their own folder. The first run in a new project writes
 `.claude/spec/conventions.md` — where specs live, the layers a story can name,
 how a walkthrough is performed, the criteria every story carries. Commit it: all
 four skills read it, and it is what keeps project plumbing out of the interview.
@@ -303,7 +303,9 @@ ones.
   you: perform the walkthrough, report each point   ← gate 2: the result
     → each point is fixed as a bug, or proposed as a spec amendment
   you: "walkthrough OK"
-    → re-verifies every criterion, reruns lint and tests, offers a commit
+    → if the code changed since it was last verified: re-verifies every
+      criterion, reruns lint and tests. If not — same fingerprint — reruns
+      nothing. Either way you commit, when you have looked at it
 ```
 
 Repeat from `/plan` per story, reading each spec before planning it. Re-run
@@ -337,6 +339,32 @@ skill was designed around — plan and review start cold in subagents. It resume
 from the documents, so a run interrupted after the plan or mid-review picks up
 where the story's folder says it is. The four commands remain for running one
 stage on its own.
+
+#### A small change: `/quick`
+
+Four stages for a change of a few lines is how a pipeline gets skipped.
+`/quick "sort the loans list by due date"` folds it into one session, after
+checking — from the code — that the change is small: one story, four scenarios
+at most, no design choice (no migration, no new dependency, no contract changed
+elsewhere), the test levels it needs already there, at most three questions to
+you.
+
+```
+/quick "sort the loans list by due date"
+    → reads the code, checks the change is small — or sends it to /spec
+    → three questions at most, then writes the spec
+  you: read the scenarios, shown in full, approve   ← gate 1, unchanged
+    → writes the plan, has the tests written first, builds
+    → hands over the walkthrough, and what a review would have looked at
+  you: perform the walkthrough                      ← gate 2, unchanged
+```
+
+It drops the interview tree, the cut, the clean context between stages and the
+review. It keeps both gates, the tests written first by a separate agent, and
+the same documents in the same place — so a change that turns out bigger stops
+and continues under `/spec` or `/story` with nothing to redo. A change with no
+observable behavior — a rename, a refactor — needs no spec at all, and the
+skill says so.
 
 There are two human gates. The plan is not one: once you agree on the behavior,
 the route is the agent's, and plan's final message tells you if anything needs

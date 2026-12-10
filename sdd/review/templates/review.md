@@ -6,6 +6,7 @@
 |---|---|
 | **Round** | <1, 2, …> — <YYYY-MM-DD> |
 | **Diff reviewed** | <working tree against `<commit>` \| `<base>..<head>`> |
+| **Fingerprint** | <hash from `fingerprint.sh`, only if lint and every test level passed \| none> |
 | **Files outside the story** | <none, or the paths, and whether they were scope creep or someone else's work> |
 | **Verdict** | ready for walkthrough \| back to build — <N> blocking |
 

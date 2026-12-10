@@ -128,7 +128,7 @@ Order the stories so each is shippable when its turn comes. Prefer a thin end-to
 
 You may push back on the request, and you should when you believe it:
 
-- If it is really one story, propose one story and say why splitting it would produce pieces that can't be verified alone.
+- If it is really one story, propose one story and say why splitting it would produce pieces that can't be verified alone. If that story is also small — four scenarios at most, no design choice in it, nothing left to ask — say that the `quick` skill would carry it in one session, and let the user choose.
 - If it is three features wearing one name, say so and propose specs for the one they most likely meant, listing the others.
 - If the code shows the premise is wrong — the thing already exists, or is blocked by something they haven't mentioned — lead with that.
 

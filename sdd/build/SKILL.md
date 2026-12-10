@@ -106,13 +106,15 @@ Record what each step you performed actually produced — the response, the scre
 
 Run the project's lint and every level of its tests, end-to-end included, from the agent instructions — the whole suite, not only this story's tests: a story that breaks another story's scenario is not done. If a level the test map needs has no harness, the spec should have opened with an enabler for it; say so, and say which scenarios the verification therefore rests on the walkthrough alone.
 
+**The fingerprint.** Each time lint and the whole suite pass, run `scripts/fingerprint.sh <specs-root>` — beside this file — and put the hash in your report as `Verified at: <hash>`. It is one hash of the code as it stands: `HEAD`, every uncommitted change and every untracked file, the specs folder left out. It lets the close-out tell whether anything changed since everything was last verified, instead of verifying it all again on principle. Never record one over a failing check.
+
 ## Report
 
 - What you built, and any step where you departed from the plan and why.
 - The scenario tests per level, how each failed before the code, any sent back to the test-writer and why.
 - Criteria ticked, criteria left unticked and why.
 - How far you got through the end-to-end walkthrough: each step you performed with what it produced, and the exact steps left for the user.
-- Lint and test output — including failures, with the output. Never report a story as done over a failing check.
+- Lint and test output — including failures, with the output. Never report a story as done over a failing check. If everything passed, `Verified at: <hash>`.
 - Anything you noticed and deliberately left alone.
 - The entries you appended to `NOTES.md`, and any existing entry the code contradicts.
 - Anything you believe is wrong in the spec.
@@ -131,7 +133,7 @@ Review writes `US-NN-<slug>-review.md` beside the spec and fixes nothing; its fi
 
 Notes and spec problems are the user's, not yours — leave them.
 
-Fill each finding's **Status** in the review document — `fixed`, or `disputed — <reason>` — and edit nothing else in it. Run lint and the whole suite again, then report: each finding with what you did, the suite output, and the next step — `/review US-NN` again while any blocking finding was fixed or disputed, otherwise the user's walkthrough.
+Fill each finding's **Status** in the review document — `fixed`, or `disputed — <reason>` — and edit nothing else in it. Run lint and the whole suite again, then report: each finding with what you did, the suite output with its new `Verified at: <hash>` if it passed, and the next step — `/review US-NN` again while any blocking finding was fixed or disputed, otherwise the user's walkthrough.
 
 ## After the user's walkthrough
 
@@ -162,8 +164,10 @@ Never amend the spec to absorb a bug. If the code is wrong, the code changes.
 
 When the user says the walkthrough passed, close the story out — without being asked:
 
-1. Re-verify **every** acceptance criterion, including those you ticked before the walkthrough: code changed since then. Untick any that no longer hold; tick those that were waiting on the user's steps, now that you have their observed result.
-2. Run lint and the whole test suite again, end-to-end included.
-3. Report: criteria ticked, any left unticked and why, lint and test output, amendments made and the stories they affect.
+1. **Has the code changed since it was last verified?** Run `scripts/fingerprint.sh <specs-root>` and compare the hash with the last one recorded over a passing suite: the `Verified at:` of your latest report in this conversation, or, if you have none, the **Fingerprint** of the review document when its verdict is "ready for walkthrough".
+   - **Same hash** — nothing has changed since every criterion was checked and the whole suite passed. Don't check or run any of it again: tick the criteria that were waiting on the user's steps, now that you have their observed result, and go to step 3.
+   - **Different hash, or none to compare with** — the walkthrough's feedback changed the code, or you cannot tell. Re-verify **every** acceptance criterion, including those ticked before the walkthrough; untick any that no longer hold; tick those that were waiting on the user's steps. Then step 2.
+2. Run lint and the whole test suite again, end-to-end included, and record the new fingerprint.
+3. Report: criteria ticked, any left unticked and why, lint and test output — or, when the hash matched, that nothing was rerun and the hash that shows why — amendments made and the stories they affect.
 4. If everything holds, say the story is done and offer to commit it. Never commit without being asked. If walkthrough feedback changed more than a line or two of code, offer `/review US-NN` first: those changes are unreviewed.
 5. If this was the feature's last open story, go through its `NOTES.md`. The file belongs to the feature, so no other feature will read it: an entry that holds beyond this feature — a fact an agent fixing a bug with no spec would need — belongs in the project's agent instructions. Propose those entries, rewritten in that file's style, and apply them only with approval: it is the user's file. Leave the rest where they are.
