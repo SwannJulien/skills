@@ -14,7 +14,7 @@ First stage of a four-stage pipeline. Each stage hands off through a document, n
 | 3 | `build` | tests, then code | one spec + its plan |
 | 4 | `review` | `US-NN-*-review.md` | one spec + its plan + the diff |
 
-Stages 2 to 4 also append to the feature's `NOTES.md`: durable facts about the code they found, one per entry with a pointer, so no later stage derives the same fact twice. Every stage reads it; agents only append to it, and the human deletes entries that stop being true.
+Stages 2 to 4 also append to the feature's `NOTES.md`: durable facts about the code they found, one per entry with a pointer, so no later stage derives the same fact twice. Every stage reads it; agents only append to it, and the human deletes entries that stop being true. When the feature's last story closes, build promotes what holds beyond the feature to the agent instructions and deletes the file.
 
 Everything stages 2 to 4 need must be **in the documents**. They never see this conversation. A decision you make here that isn't written down will be re-litigated later, or silently reversed.
 
