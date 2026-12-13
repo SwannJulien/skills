@@ -115,5 +115,5 @@ When a review document already exists, build has answered it. Check its findings
 
 End with exactly one of:
 
-- **Ready for your walkthrough.** Only when nothing is blocking. List any should-fix findings for the user to send to build or wave through, then point at the spec's **End-to-end verification** section: the user performs it, or reads the observed result of every step build recorded and judges each against what they meant.
+- **Ready for your walkthrough.** Only when nothing is blocking. List any should-fix findings for the user to send to build or wave through, then point at the spec's **End-to-end verification** section: the user performs it, or reads the observed result of every step build recorded and judges each against what they meant. Then say, in plain words, that the story is not closed yet: the user takes the outcome back to build — feedback on a step, or **"done US-NN"** — and that answer runs the close-out (criteria ticked, commit offered, and on the feature's last story `NOTES.md` promoted and deleted). Committing without it skips all of that.
 - **Back to build:** the blocking findings, numbered. The user runs `/build US-NN` on the review — in build's session or a new one — then `/review US-NN` again.
