@@ -138,10 +138,24 @@ Say it once, plainly, with the evidence. If the user reaffirms the original requ
 
 ## Stage 4 — Write the documents
 
-Only after approval. Write into the location given by `.claude/spec/conventions.md`:
+Only after approval.
+
+### The feature's branch
+
+A feature is built on its own branch, named `feat-NN-<feature-slug>`, and reaches the main branch only through its pull request: `/pr` opens it, the user merges it on the host. Before the first document of a **new** feature:
+
+1. **Nothing waits to be merged.** List the feature branches the main branch does not hold: `git fetch`, then `git for-each-ref --no-merged=<main> --format='%(refname:short)' 'refs/heads/feat-*' 'refs/remotes/*/feat-*'`. A host that squashes leaves a merged branch in that list: check its pull request (`gh pr view <branch> --json state`) and, if it is merged, propose deleting the stale branch. Any other branch listed: stop, name it, and say that feature has to be merged — or its branch deleted — before a new one starts.
+2. **Start from the main branch, up to date.** The working tree must be clean: uncommitted work is listed and left to the user, never stashed or committed by you. Switch to the main branch and fast-forward it from the remote.
+3. **Create the branch** `feat-NN-<feature-slug>` and switch to it — the same name as the feature folder below.
+
+When you add stories to a feature not yet merged, switch to its branch instead; it keeps its number.
+
+### The documents
+
+Write into the location given by `.claude/spec/conventions.md`:
 
 ```
-<specs-root>/FEATNN_<feature-slug>/
+<specs-root>/feat-NN-<feature-slug>/
   README.md                        # feature overview + ordered story table
   NOTES.md                         # appended by plan, build and review; not yours to write
   US-01-<slug>/
@@ -150,7 +164,7 @@ Only after approval. Write into the location given by `.claude/spec/conventions.
     US-02-<slug>-spec.md
 ```
 
-The feature folder is always named `FEATNN_<feature-slug>`: `NN` is the next feature number — take the highest `FEAT` number among the folders under the specs root **and in the git history** — `git log --all --format=%B --name-only | grep -oE 'FEAT[0-9]+'` covers the merged features, whose folders `/pr` removed — and add one (`FEAT01` when there are none). Never reuse a number. Each story gets **its own folder**, named `US-NN-<slug>`, holding `US-NN-<slug>-spec.md` — stage 2 drops `US-NN-<slug>-plan.md` in beside it, so everything about one story lives in one directory.
+The feature folder is always named `feat-NN-<feature-slug>`, like its branch, and `feat-NN` is the feature's code: it names every scenario test, the pull request and the commit that removes the folder. `NN` is the next feature number — take the highest number among the folders under the specs root, the branches (`git branch -a`) **and the git history** — `git log --all --format=%B --name-only | grep -oiE 'feat-?[0-9]+'` covers the merged features, whose folders `/pr` removed, and the older `FEATNN` names — and add one (`feat-01` when there are none). Never reuse a number. Each story gets **its own folder**, named `US-NN-<slug>`, holding `US-NN-<slug>-spec.md` — stage 2 drops `US-NN-<slug>-plan.md` in beside it, so everything about one story lives in one directory.
 
 Story numbering is **per feature folder**, starting at `US-01`. Never global across the project — concurrent features would collide.
 
@@ -174,7 +188,7 @@ Each section has exactly one job. The whole value of this format is that nothing
 
 Rules that follow from it:
 
-- **A scenario's title states its rule**, as a sentence true on its own: "a returned copy serves its library's queue", not "return with a queue" or "second failure case". Build names the scenario's test after it, and the test outlives this document: once the feature is closed, the test's name is where the rule is read.
+- **A scenario's title states its rule**, as a sentence true on its own: "a returned copy serves its library's queue", not "return with a queue" or "second failure case". Build names the scenario's test `feat-NN: <scenario title>`, and the test outlives this document: once the feature is closed, the test's name is where the rule is read. So no two scenarios of a feature share a title, across all its stories.
 - **A scenario must be falsifiable by a single observation.** "The system is secure" is not a scenario. "A librarian from another library gets 403" is.
 - **Every scenario becomes an automated test**, so the observation must be one a test can make: a status code, a row in a table, a text on the screen, a message on a queue. Write text the user reads verbatim. A judgement only a human can make — "looks right", "feels fast" — is not a scenario; it belongs in the end-to-end verification.
 - **Scenarios cover failure and edge cases**, not just the happy path. A spec with only happy paths is a wish.
@@ -187,7 +201,7 @@ Rules that follow from it:
 Before handing back, verify each document:
 
 - [ ] Every scenario is falsifiable by a single observation, and that observation can be made by an automated test.
-- [ ] Every scenario's title states its rule and reads true without the story around it.
+- [ ] Every scenario's title states its rule and reads true without the story around it, and no other scenario of the feature has the same title.
 - [ ] No glossary entry written in this session states a rule.
 - [ ] No scenario is restated in the acceptance criteria.
 - [ ] Failure and edge cases are covered, not just the happy path.

@@ -58,8 +58,8 @@ One story document, from `../spec/templates/spec.md`, under the spec skill's **s
 
 Where it goes:
 
-- **The change belongs to an existing feature** — its folder, as the next `US-NN`, with a row added to that feature's `README.md` story table.
-- **It stands alone** — a new `FEATNN_<slug>/` folder numbered as the spec skill says, with a `README.md` from `../spec/templates/feature-readme.md` holding its one story.
+- **The change belongs to a feature not yet merged** — its folder, as the next `US-NN`, with a row added to that feature's `README.md` story table, on that feature's branch.
+- **It stands alone** — a new feature: its branch and its `feat-NN-<slug>/` folder, as the spec skill's "The feature's branch" and "The documents" say, with a `README.md` from `../spec/templates/feature-readme.md` holding its one story.
 
 Run the spec skill's Stage 5 checks on it. **Status** is `draft`.
 

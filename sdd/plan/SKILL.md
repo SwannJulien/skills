@@ -43,7 +43,7 @@ The spec is self-sufficient by design — you were never meant to see the conver
 Write to `<story-dir>/US-NN-<slug>-plan.md` using `templates/plan.md`, in the doc language set in the agent instructions — beside the spec, inside the story's own folder:
 
 ```
-<specs-root>/FEATNN_<feature-slug>/US-NN-<slug>/
+<specs-root>/feat-NN-<feature-slug>/US-NN-<slug>/
   US-NN-<slug>-spec.md     # stage 1, yours to read, never to edit
   US-NN-<slug>-plan.md     # this document
 ```
@@ -78,7 +78,7 @@ Build hands this section, and only this section, to a separate test-writer agent
 For each scenario in the spec, one row:
 
 - **Level** — the cheapest level that can make the scenario's observation through the interface the scenario names. What the system's user observes from outside is end-to-end; anything lower goes to the smallest level in `.claude/spec/conventions.md` that can see it. Use those levels, nothing else.
-- **Test file** — a real path, following the project's existing layout and naming. Name it after what it tests — the feature, the user journey, the page, the module — never after the story: stories close, the behavior stays, and later stories will change it. Prefer the existing file for that area; open a new one only for an area no file covers. The test's name carries the story ID, so the file doesn't need to.
+- **Test file** — a real path, following the project's existing layout and naming. Name it after what it tests — the feature, the user journey, the page, the module — never after the story: stories close, the behavior stays, and later stories will change it. Prefer the existing file for that area; open a new one only for an area no file covers. The test's name carries the feature's code, so the file doesn't need to.
 - **Drives** — the entry point the test calls: an endpoint and method, a route and the elements it uses, a public function's signature. Real identifiers. Where a step creates the entry point, give it exactly as the step will create it; the test-writer codes against that and the test fails until the step lands.
 - **Setup** — the fixtures, accounts and state it starts from, naming existing helpers where they exist.
 

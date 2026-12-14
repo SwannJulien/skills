@@ -37,7 +37,7 @@ it goes to — the one whose change broke it. One sentence of fix at most.>
 
 | # | Where | Finding | Scenario it proves | Goes to | Status |
 |---|---|---|---|---|---|
-| B1 | `<test or path>` | <what fails, and the evidence: output, the commit `bisect` found> | <US-NN: scenario title \| none> | <US-NN> | open \| fixed \| disputed — <build's reason> |
+| B1 | `<test or path>` | <what fails, and the evidence: output, the commit `bisect` found> | <feat-NN: scenario title \| none> | <US-NN> | open \| fixed \| disputed — <build's reason> |
 
 ### Should fix
 

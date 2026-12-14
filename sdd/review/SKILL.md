@@ -17,7 +17,7 @@ The review checks the code against the spec. It does not check the spec against 
 
 The user names one. If they don't, read the feature `README.md` and take the first story that has a plan, ticked criteria and no review document, or a review document with open findings — then confirm before starting.
 
-Each story lives in `FEATNN_<feature-slug>/US-NN-<slug>/`, beside `US-NN-<slug>-spec.md` and `US-NN-<slug>-plan.md`. You write `US-NN-<slug>-review.md` there. If the plan is missing, or no criterion is ticked and no scenario test exists, build has not run — say so and stop.
+Each story lives in `feat-NN-<feature-slug>/US-NN-<slug>/`, beside `US-NN-<slug>-spec.md` and `US-NN-<slug>-plan.md`. You write `US-NN-<slug>-review.md` there. If the plan is missing, or no criterion is ticked and no scenario test exists, build has not run — say so and stop.
 
 ## What the story changed
 
@@ -41,7 +41,7 @@ Establish each point by running or reading something specific, and record the ev
 
 ### 1. The ticked criteria
 
-Every ticked criterion, one at a time: does it hold now? Establish it the way build should have — by running something, not by reading the diff and agreeing with it. The test criterion holds when every scenario has a test carrying `US-NN: <scenario title>` — search for them.
+Every ticked criterion, one at a time: does it hold now? Establish it the way build should have — by running something, not by reading the diff and agreeing with it. The test criterion holds when every scenario has a test carrying `feat-NN: <scenario title>` — search for them.
 
 A criterion that does not hold: untick it in the spec, and record why as a blocking finding. A criterion left unticked: check build's stated reason holds, if the spec or the code makes it visible; don't tick it.
 

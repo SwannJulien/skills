@@ -1,6 +1,6 @@
 ---
 name: pr
-description: Check a finished spec-driven feature as a whole before it goes to the main branch — every story closed, the branch up to date with main, lint and the whole test suite end-to-end included, the branch's diff free of what must not be merged — then draft the pull request, remove the feature's spec folder from the branch and open the pull request once the user confirms. Use when a feature's last story is closed and the user wants its pull request ("/pr", "open the PR for FEAT03", "is this feature ready to merge", "run the full suite before the PR"). Fifth stage of spec-driven development, once per feature, from a clean context; writes a pr-check.md document and fixes nothing — a failing check goes back to build, on the story that broke it. Not for a single story, and not for a branch whose work has no spec.
+description: Check a finished spec-driven feature as a whole before it goes to the main branch — every story closed, the branch up to date with main, lint and the whole test suite end-to-end included, the branch's diff free of what must not be merged — then draft the pull request, remove the feature's spec folder from the branch and open the pull request once the user confirms. Use when a feature's last story is closed and the user wants its pull request ("/pr", "open the PR for feat-03", "is this feature ready to merge", "run the full suite before the PR"). Fifth stage of spec-driven development, once per feature, from a clean context; writes a pr-check.md document and fixes nothing — a failing check goes back to build, on the story that broke it. Not for a single story, and not for a branch whose work has no spec.
 ---
 
 # PR
@@ -15,7 +15,7 @@ The user names one. If they don't, take the feature whose spec folder the branch
 
 If the branch already holds the commit that removed the feature's folder (see "The pull request"), the feature went back to work after its pull request opened — a reviewer asked for a change. Propose to `git revert` that commit to bring the specs back, and do it only with approval; nothing below runs without the specs. This run removes them again at the end.
 
-The feature lives in `FEATNN_<feature-slug>/` under the specs root that `.claude/spec/conventions.md` names. You write `pr-check.md` there, beside its `README.md`.
+The feature lives in `feat-NN-<feature-slug>/` under the specs root that `.claude/spec/conventions.md` names. You write `pr-check.md` there, beside its `README.md`.
 
 ## Is the feature finished?
 
@@ -24,7 +24,7 @@ The PR check is not where a story gets finished. Stop and say what is missing if
 - **Every story is closed** — each spec in the feature's story table has **Status** `approved` and every acceptance criterion ticked. A criterion still unticked is a story whose close-out has not run: name it, and point at build ("done US-NN").
 - **The feature's `NOTES.md` is gone** — if it is still there, the last story's close-out did not run.
 - **The working tree is clean**, `pr-check.md` aside — uncommitted work is not what the pull request will carry. List it and ask the user to commit it or set it aside. Never commit it yourself.
-- **The branch is not the main branch.**
+- **The branch is the feature's own**, `feat-NN-<feature-slug>` like its folder — not the main branch, not another feature's.
 
 ## Read before judging
 
@@ -56,7 +56,7 @@ Rerun each failing test once, alone. If it passes on its own, it is still a find
 
 For each failing test, establish two things from the test and the history, not from a guess:
 
-- **The scenario it proves** — the `US-NN: <scenario title>` in its name, and the feature whose spec holds that scenario. A test without a story ID proves behavior that no spec in the pipeline covers.
+- **The scenario it proves** — the `feat-NN: <scenario title>` in its name: the code names the feature, even one already merged whose specs are gone. A test without a feature code proves behavior that no spec in the pipeline covers.
 - **The story that broke it** — the branch's commits that touched what the test exercises: `git log` on the files involved and, if that doesn't settle it, `git bisect` over the branch's commits, running that one test. Name the story from the commit and the specs' Scope. If you cannot tell, say so and give what you found.
 
 The finding goes to build **on the story that broke it**, not on the story that owns the scenario — that one was finished and verified before. Two cases are the user's instead:
@@ -71,7 +71,7 @@ What only shows on the feature as a whole — don't re-judge what each story's r
 - **Changes outside every story's Scope** — scope creep, or someone else's work on the branch.
 - **Leftovers** — debug output, a skipped or focused test, commented-out code, a TODO with no story to answer it, stray files.
 - **What must not reach the main branch** — secrets, local configuration, generated files the project does not commit.
-- **Every scenario still has its test** — search for each `US-NN: <scenario title>` of the feature: a later story may have removed or renamed one.
+- **Every scenario still has its test** — search for each `feat-NN: <scenario title>` of the feature: a later story may have removed or renamed one.
 
 ## Classify every finding
 
@@ -86,7 +86,7 @@ Each finding gets a number, the test or file, what is wrong, the evidence, and t
 
 ## Write the check
 
-Use `templates/pr-check.md`, in the doc language set in the agent instructions, as `FEATNN_<feature-slug>/pr-check.md`. It records the branch and the main-branch commit it was checked against, the suite output, and the findings by kind.
+Use `templates/pr-check.md`, in the doc language set in the agent instructions, as `feat-NN-<feature-slug>/pr-check.md`. It records the branch and the main-branch commit it was checked against, the suite output, and the findings by kind.
 
 ### A second round
 
@@ -96,7 +96,7 @@ When `pr-check.md` already exists, build has answered it. Check its findings fir
 
 Only when nothing is blocking, and the user has had the should-fix findings and either sent them to build or waved them through.
 
-Draft the title and the body from the feature `README.md` and the specs, in the doc language — or in the project's pull-request template, if the repo has one, filled in. The title carries `FEATNN`: once the folder is gone, the history is where the spec skill finds the numbers already taken.
+Draft the title and the body from the feature `README.md` and the specs, in the doc language — or in the project's pull-request template, if the repo has one, filled in. The title carries `feat-NN`: once the folder is gone, the history is where the spec skill finds the numbers already taken.
 
 - what the system can do once this is merged, that it could not before;
 - the stories, each with its one-line user story and a link to its spec **at the last commit that holds it** — a permalink with the commit hash on the host (`<repo URL>/blob/<hash>/<path>` on GitHub), since the folder is removed before the pull request opens;
@@ -104,9 +104,9 @@ Draft the title and the body from the feature `README.md` and the specs, in the 
 - the checks: lint and every test level with their result, end-to-end whole included;
 - the notes and waved-through findings a human reviewer should know about.
 
-Show the draft, then ask, in one question: commit `pr-check.md` to the branch — it records what was checked — or leave it out; remove the feature's folder in a last commit; push the branch; open the pull request against the main branch. **Never push or open it without that answer**: it is visible to others. Never merge it.
+Show the draft, then ask, in one question: commit `pr-check.md` to the branch — it records what was checked — or leave it out; remove the feature's folder in a last commit; push the branch; open the pull request against the main branch. **Never push or open it without that answer**: it is visible to others. Never merge it: the user merges it on the host, and that merge is what lets the next feature start — the spec skill refuses a new one while a feature branch waits.
 
-**Removing the specs.** Once a feature is merged its specs are history: what outlives it is already in the tests, the glossary, the ADRs and the agent instructions, and a spec left in the tree is a description of behavior that later work will contradict while agents still find it. So the main branch never receives them. Delete the whole `FEATNN_<feature-slug>/` folder, `pr-check.md` included, in its own commit whose message names `FEATNN` and the feature. The specs stay in the branch's history and in the pull request, where the body's permalinks point. If the user declines, leave the folder and say that it will reach the main branch.
+**Removing the specs.** Once a feature is merged its specs are history: what outlives it is already in the tests, the glossary, the ADRs and the agent instructions, and a spec left in the tree is a description of behavior that later work will contradict while agents still find it. So the main branch never receives them. Delete the whole `feat-NN-<feature-slug>/` folder, `pr-check.md` included, in its own commit whose message names `feat-NN` and the feature. The specs stay in the branch's history and in the pull request, where the body's permalinks point. If the user declines, leave the folder and say that it will reach the main branch.
 
 Open the pull request with the host's command-line tool, `gh` on GitHub. If one is already open for the branch — a second round after a change request — pushing updates it: don't open another. If there is no tool, or no remote, give the title and body ready to paste.
 
@@ -119,5 +119,5 @@ Open the pull request with the host's command-line tool, `gh` on GitHub. If one 
 
 End with exactly one of:
 
-- **Ready for the pull request** — the draft and the question above; once answered, the commit that removed the specs and the pull request's link.
-- **Back to build** — the blocking findings, grouped by story. For each story, the user runs `/build US-NN` on the PR check ("fix the PR check of FEATNN") — the build skill's "After the PR check" — then `/pr` again in a clean context.
+- **Ready for the pull request** — the draft and the question above; once answered, the commit that removed the specs, the pull request's link, and that the merge into the main branch is theirs to do on the host before the next feature starts.
+- **Back to build** — the blocking findings, grouped by story. For each story, the user runs `/build US-NN` on the PR check ("fix the PR check of feat-NN") — the build skill's "After the PR check" — then `/pr` again in a clean context.

@@ -72,15 +72,19 @@ must not be run — live in the project's agent instructions, not here.
 
 ## Documents
 
-- **Specs root**: `<path>` — one folder per feature `FEATNN_<slug>/`, holding
+- **Specs root**: `<path>` — one folder per feature `feat-NN-<slug>/`, holding
   `README.md` and one folder per story `US-NN-<slug>/` with
   `US-NN-<slug>-spec.md` and `US-NN-<slug>-plan.md` inside
 - **Notes**: `NOTES.md` in each feature folder — durable facts about the code
   found by plan, build and review, one per entry with a pointer. Agents only
   append; delete an entry when it stops being true
-- **Numbering**: features across the specs root, from `FEAT01`, each new one
-  the highest number in the folders or the git history plus one; stories per
-  feature folder, from `US-01`
+- **Numbering**: features across the specs root, from `feat-01`, each new one
+  the highest number in the folders, the branches or the git history plus one;
+  stories per feature folder, from `US-01`
+- **Branches**: one per feature, `feat-NN-<slug>` like its folder, created from
+  the up-to-date main branch when the spec is written. A new feature starts only
+  once every earlier one is merged; `/pr` opens the pull request, the user
+  merges it
 - **Lifetime**: `/pr` removes the feature folder in the branch's last commit
   before the pull request opens; the git history and the pull request keep it
 - **Status**: every story is `draft` until the user approves it at gate 1;
@@ -110,8 +114,9 @@ end-to-end. The names are the project's own.>
   from; how to start it is in the agent instructions>
 - **Whole end-to-end suite**: runs once per feature, at `/pr`. A story runs
   every lower level whole, and at end-to-end only the files its test map names
-- **Naming**: every scenario test carries `US-NN: <scenario title>` in its name
-  or description, so a spec scenario can be found by searching the tests
+- **Naming**: every scenario test carries `feat-NN: <scenario title>` in its
+  name or description, `feat-NN` being its feature's code, so a spec scenario
+  can be found by searching the tests and a test names its feature
 
 ## End-to-end walkthrough
 
@@ -123,7 +128,7 @@ end-to-end. The names are the project's own.>
 
 ## Standing acceptance criteria
 
-- [ ] Every scenario has an automated test named `US-NN: <scenario title>`
+- [ ] Every scenario has an automated test named `feat-NN: <scenario title>`
 - [ ] Every test level below end-to-end passes, whole, and this story's
   end-to-end tests pass — the whole end-to-end suite runs at `/pr`
 - [ ] Lint passes

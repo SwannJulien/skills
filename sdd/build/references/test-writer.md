@@ -19,7 +19,8 @@ by absolute path to this file.
 ## Rules
 
 - **One test per row of the test map, at the level and path it names**, named
-  `US-NN: <scenario title>` — verbatim, so the scenario can be found from the
+  `feat-NN: <scenario title>` — `feat-NN` is the feature's code, the start of
+  its folder's name; the title verbatim, so the scenario can be found from the
   test and the test from the scenario. A scenario may need more than one test;
   each carries the same name, with a suffix. When the path is an existing file,
   add to it; don't open a sibling file for this story. Once the feature is
