@@ -79,7 +79,10 @@ must not be run — live in the project's agent instructions, not here.
   found by plan, build and review, one per entry with a pointer. Agents only
   append; delete an entry when it stops being true
 - **Numbering**: features across the specs root, from `FEAT01`, each new one
-  the highest existing number plus one; stories per feature folder, from `US-01`
+  the highest number in the folders or the git history plus one; stories per
+  feature folder, from `US-01`
+- **Lifetime**: `/pr` removes the feature folder in the branch's last commit
+  before the pull request opens; the git history and the pull request keep it
 - **Status**: every story is `draft` until the user approves it at gate 1;
   plan refuses a story that is not `approved`
 - **Glossary**: `<path>` — the project's vocabulary. The spec interview writes

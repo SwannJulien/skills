@@ -24,7 +24,7 @@ This skill is the pipeline folded into one session for a change small enough to 
 Some requests need none of this. Say so and just do the work:
 
 - **No observable behavior changes** — a rename, a refactor, a dependency bump, a typo in a comment. There is nothing to write a scenario about.
-- **The code does not do what an existing spec says** — that is a bug in a built story. The build skill's "Feedback on a step" handles it: strengthen the test, fix the code.
+- **The code does not do what a spec under the specs root says** — that is a bug in a built story of a feature not yet merged. The build skill's "Feedback on a step" handles it: strengthen the test, fix the code. Once a feature is merged its specs are gone, and a bug in it is a change like any other.
 
 ## 1. Read first
 

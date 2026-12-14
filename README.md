@@ -318,7 +318,8 @@ ones.
     → names, for each failing test, the story whose change broke it
     → writes pr-check.md; fixes nothing
     → ends with "back to build" — /build US-NN on the PR check, then /pr again —
-      or a drafted pull request, pushed and opened once you say so
+      or a drafted pull request, pushed and opened once you say so, after a
+      last commit that removes the feature's spec folder
 ```
 
 Repeat from `/plan` per story, reading each spec before planning it. Re-run
@@ -483,6 +484,14 @@ on the branch brought up to date with main: the code that will be merged. A
 story that broke another's scenario is caught there and goes back to build on
 the story that broke it. The price: such a break surfaces at the end of the
 feature rather than at the end of the story.
+
+**Specs never reach the main branch.** Once a feature is merged, what outlives
+it is already in the tests, the glossary, the ADRs and the agent instructions;
+a spec left in the tree describes behavior later work will contradict, while
+agents still find it. `/pr` removes the feature's folder in the branch's last
+commit, with your approval. The specs stay in the git history and in the pull
+request, which links to them at the commit before removal; feature numbers are
+read from the history so none is reused.
 
 **The spec is written once and amended only by a human.** If implementation shows
 the spec is wrong, the stage stops and reports. A spec edited to match the code
