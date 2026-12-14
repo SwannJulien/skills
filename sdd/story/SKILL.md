@@ -85,11 +85,11 @@ Dispatch a **fresh** review subagent — never continue the previous round's. A 
 
 If its report carries a question — a changed file it cannot attribute to the story, a base commit it needs — put it to the user, then dispatch again with the answer added to the brief as a fourth item.
 
-**"Back to build"** — follow the build skill's "After the review": answer every blocking and should-fix finding, fill each **Status**, rerun lint and the suite. Then review again, with a fresh subagent.
+**"Back to build"** — follow the build skill's "After the review": answer every blocking and should-fix finding, fill each **Status**, rerun the story's checks. Then review again, with a fresh subagent.
 
 At most **two rounds** on your own. If the second review still has a blocking finding, or still holds a dispute, stop and give the user the findings: something here needs a judgment neither agent can make.
 
-**"Ready for your walkthrough"** — answer its should-fix findings as "After the review" says, rerun lint and the suite, and hand over. One exception: a should-fix that is a design choice the plan did not list is the user's to decide, not yours to fix — carry it into the handover as a question.
+**"Ready for your walkthrough"** — answer its should-fix findings as "After the review" says, rerun the story's checks, and hand over. One exception: a should-fix that is a design choice the plan did not list is the user's to decide, not yours to fix — carry it into the handover as a question.
 
 ## 4. Hand over for the walkthrough
 
@@ -101,7 +101,7 @@ This is the message the user reads; everything before it was progress notes. It 
 4. **What needs their eye** — build's departures from the plan; the review's findings and what became of each (`fixed`, `disputed`); its notes and spec problems, which are theirs; any design choice still to decide.
 5. **Lint and tests** — the result of the last run, failures with their output.
 6. **Entries appended to `NOTES.md`**, by any stage.
-7. **How to close the story** — always, last, in plain words: the story is not closed until the user answers here. Either feedback on a step, or just **"done"**. That answer runs the close-out: the criteria waiting on their steps get ticked, the code is re-verified if it changed, the commit is offered — and on the feature's last story, the `NOTES.md` entries worth keeping are proposed for the agent instructions and the file is deleted. Committing without answering skips all of it.
+7. **How to close the story** — always, last, in plain words: the story is not closed until the user answers here. Either feedback on a step, or just **"done"**. That answer runs the close-out: the criteria waiting on their steps get ticked, the code is re-verified if it changed, the commit is offered — and on the feature's last story, the `NOTES.md` entries worth keeping are proposed for the agent instructions and the file is deleted, and `/pr` is next. Committing without answering skips all of it.
 
 Then wait. The user's answer — feedback on a step, or "done" — is handled by the build skill's "After the user's walkthrough", in this session, as written.
 

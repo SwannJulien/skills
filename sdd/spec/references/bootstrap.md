@@ -4,7 +4,7 @@ Runs once per project, the first time any of the pipeline's skills is used. Its
 purpose is to keep project plumbing out of the interview: nothing recorded here
 should ever cost an interview question again.
 
-Two files carry what the four stages need, and nothing is recorded in both:
+Two files carry what the stages need, and nothing is recorded in both:
 
 | File | Holds | Owner |
 |---|---|---|
@@ -24,7 +24,7 @@ can hold them however it likes, and a fact that does not apply to this project
 | Fact | Why the stages need it |
 |---|---|
 | The language documents are written in, if not English | spec and plan write documents; agents default to English |
-| How to build, lint and test — per test level, and how to run a single test | build verifies by running these, not by reading its diff |
+| How to build, lint and test — per test level, and how to run a single test file | build verifies by running these, not by reading its diff; a story runs only its own end-to-end test files |
 | How to run the system, and what must be running first | end-to-end tests and the walkthrough drive the running system |
 | How to put the system's state back to a known starting point, if it has any | every end-to-end test and walkthrough starts from it |
 | How that state's shape is changed safely, if the project has rules about it | stories that change it must follow them |
@@ -105,6 +105,8 @@ end-to-end. The names are the project's own.>
 
 - **End-to-end setup**: <what must be running, and the data the tests start
   from; how to start it is in the agent instructions>
+- **Whole end-to-end suite**: runs once per feature, at `/pr`. A story runs
+  every lower level whole, and at end-to-end only the files its test map names
 - **Naming**: every scenario test carries `US-NN: <scenario title>` in its name
   or description, so a spec scenario can be found by searching the tests
 
@@ -119,7 +121,8 @@ end-to-end. The names are the project's own.>
 ## Standing acceptance criteria
 
 - [ ] Every scenario has an automated test named `US-NN: <scenario title>`
-- [ ] The whole test suite passes, end-to-end included
+- [ ] Every test level below end-to-end passes, whole, and this story's
+  end-to-end tests pass — the whole end-to-end suite runs at `/pr`
 - [ ] Lint passes
 
 <Others this project adds, e.g. "a new endpoint has a file in the HTTP

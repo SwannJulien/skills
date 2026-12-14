@@ -5,7 +5,7 @@ description: Review one built user story (a US-NN-*-spec.md document whose build
 
 # Review
 
-Fourth stage of a four-stage pipeline. Build has made the scenario tests pass, ticked the criteria it could verify, and reported. You check that work from outside it, before the user spends time on the walkthrough.
+Fourth stage of a five-stage pipeline. Build has made the scenario tests pass, ticked the criteria it could verify, and reported. You check that work from outside it, before the user spends time on the walkthrough.
 
 A fresh agent on purpose. Build ticks its own boxes, and an agent that wrote the code judges what it built, not what was asked — the same reason build has a separate test-writer. You see the spec, the plan and the code, never build's reasoning or its report, so what you find is what the documents and the code show.
 
@@ -75,9 +75,9 @@ Look hardest for what the tests can't see: security and correctness defects, an 
 
 If your agent has a code-review command, you may run it on the story's files as an extra pass; its findings go through the same classification below.
 
-### 6. The whole suite
+### 6. The story's checks
 
-Run lint and every test level, end-to-end included, as the agent instructions say — once, whatever build reported. Start the app if the end-to-end level needs it; if the instructions say to ask first, ask. Record the output. A failing check is blocking, even in another story's test.
+Run the story's checks as the build skill's "Verify" defines them — lint, every test level below end-to-end whole, and at end-to-end only the files the plan's test map names — once, whatever build reported. The whole end-to-end suite is not yours: it runs once per feature, at `/pr`. Start the app if the end-to-end level needs it; if the instructions say to ask first, ask. Record the output. A failing check is blocking, even in another story's test.
 
 If everything passed, run `../build/scripts/fingerprint.sh <specs-root>` — in the build skill's folder, beside this skill's — and record the hash as the review document's **Fingerprint**: one hash of the code as you reviewed it, the specs folder left out. Build's close-out compares it with the code as it stands after the walkthrough, and skips its own reruns when nothing changed. Over a failing check, write `none`.
 

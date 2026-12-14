@@ -1,11 +1,11 @@
 ---
 name: build
-description: Implement one user story from its approved specification (a US-NN-*-spec.md document) and its plan, then tick off its acceptance criteria and run its end-to-end verification. Use when the user wants a specced and planned story built ("build US-03", "implement this story", "/build"). Third stage of spec-driven development — has a separate agent write failing tests from the spec's scenarios, writes the code that makes them pass without touching them, runs the whole suite end-to-end included, reports which criteria it could not verify, then answers the review's findings ("fix the review of US-03"), handles the user's walkthrough feedback and closes the story out when they confirm it ("done", "done US-03", "walkthrough OK", "step 2 of US-03 isn't right"). Not for compiling or running the project, and not for feature work that has no spec.
+description: Implement one user story from its approved specification (a US-NN-*-spec.md document) and its plan, then tick off its acceptance criteria and run its end-to-end verification. Use when the user wants a specced and planned story built ("build US-03", "implement this story", "/build"). Third stage of spec-driven development — has a separate agent write failing tests from the spec's scenarios, writes the code that makes them pass without touching them, runs lint, the lower test levels whole and the story's own end-to-end tests, reports which criteria it could not verify, then answers the review's findings ("fix the review of US-03") and the pull-request check's ("fix the PR check of FEAT03"), handles the user's walkthrough feedback and closes the story out when they confirm it ("done", "done US-03", "walkthrough OK", "step 2 of US-03 isn't right"). Not for compiling or running the project, and not for feature work that has no spec.
 ---
 
 # Build
 
-Third stage of a four-stage pipeline. The specification is approved, the plan is written. A separate agent turns the scenarios into failing tests; you make them pass, verify the rest, and report honestly on what you could not verify. Stage 4 (`review`) then checks your work from a clean context, and you answer its findings before the user's walkthrough.
+Third stage of a five-stage pipeline. The specification is approved, the plan is written. A separate agent turns the scenarios into failing tests; you make them pass, verify the rest, and report honestly on what you could not verify. Stage 4 (`review`) then checks your work from a clean context, and you answer its findings before the user's walkthrough.
 
 Two agents on purpose. Tests written by the agent that writes the code test what it built, not what was asked. The test-writer sees the spec and the plan's test map, never the steps, so its tests encode the spec.
 
@@ -13,7 +13,7 @@ Two agents on purpose. Tests written by the agent that writes the code test what
 
 The user names one. If they don't, read the feature `README.md` and take the first story whose acceptance criteria are not all ticked — then confirm before writing anything.
 
-Each story lives in its own folder under the feature: `FEATNN_<feature-slug>/US-NN-<slug>/`, holding `US-NN-<slug>-spec.md` and `US-NN-<slug>-plan.md`. If the plan is missing, stage 2 has not run — say so and stop. If a `US-NN-<slug>-review.md` sits beside them with open findings, this run answers it — go to "After the review".
+Each story lives in its own folder under the feature: `FEATNN_<feature-slug>/US-NN-<slug>/`, holding `US-NN-<slug>-spec.md` and `US-NN-<slug>-plan.md`. If the plan is missing, stage 2 has not run — say so and stop. If a `US-NN-<slug>-review.md` sits beside them with open findings, this run answers it — go to "After the review". If the user brings the feature's `pr-check.md` ("fix the PR check of FEAT03"), take the story they name, or else the first one it sends an open finding to, and confirm — go to "After the PR check".
 
 One story per run. The stories were cut to be shippable alone; implementing two at once forfeits that.
 
@@ -104,9 +104,17 @@ Leave unticked anything you could not verify, and say why in your report. An unt
 
 Record what each step you performed actually produced — the response, the screen, the row — next to what the step says you should see. Your run is not the user's walkthrough and never stands in for it: they judge whether what was observed is what they meant, and they can only judge what you show them.
 
-Run the project's lint and every level of its tests, end-to-end included, from the agent instructions — the whole suite, not only this story's tests: a story that breaks another story's scenario is not done. If a level the test map needs has no harness, the spec should have opened with an enabler for it; say so, and say which scenarios the verification therefore rests on the walkthrough alone.
+Run **the story's checks**, with the commands in the agent instructions:
 
-**The fingerprint.** Each time lint and the whole suite pass, run `scripts/fingerprint.sh <specs-root>` — beside this file — and put the hash in your report as `Verified at: <hash>`. It is one hash of the code as it stands: `HEAD`, every uncommitted change and every untracked file, the specs folder left out. It lets the close-out tell whether anything changed since everything was last verified, instead of verifying it all again on principle. Never record one over a failing check.
+- lint;
+- every test level below end-to-end, **whole** — not only this story's tests. They are cheap, and they catch most of what a story breaks elsewhere;
+- at end-to-end, **only the test files the plan's test map names** — its rows and its **Existing tests this story changes**.
+
+The whole end-to-end suite is slow and grows with every feature, so it does not run per story: it runs once per feature, at the pull-request check (`/pr`), on the code that will be merged. A story that broke another story's scenario is caught there and comes back here — see "After the PR check".
+
+If a level the test map needs has no harness, the spec should have opened with an enabler for it; say so, and say which scenarios the verification therefore rests on the walkthrough alone.
+
+**The fingerprint.** Each time the story's checks pass, run `scripts/fingerprint.sh <specs-root>` — beside this file — and put the hash in your report as `Verified at: <hash>`. It is one hash of the code as it stands: `HEAD`, every uncommitted change and every untracked file, the specs folder left out. It lets the close-out tell whether anything changed since everything was last verified, instead of verifying it all again on principle. Never record one over a failing check.
 
 ## Report
 
@@ -133,7 +141,7 @@ Review writes `US-NN-<slug>-review.md` beside the spec and fixes nothing; its fi
 
 Notes and spec problems are the user's, not yours — leave them.
 
-Fill each finding's **Status** in the review document — `fixed`, or `disputed — <reason>` — and edit nothing else in it. Run lint and the whole suite again, then report: each finding with what you did, the suite output with its new `Verified at: <hash>` if it passed, and the next step — `/review US-NN` again while any blocking finding was fixed or disputed, otherwise the user's walkthrough.
+Fill each finding's **Status** in the review document — `fixed`, or `disputed — <reason>` — and edit nothing else in it. Run the story's checks again, then report: each finding with what you did, their output with its new `Verified at: <hash>` if it passed, and the next step — `/review US-NN` again while any blocking finding was fixed or disputed, otherwise the user's walkthrough.
 
 ## After the user's walkthrough
 
@@ -164,10 +172,25 @@ Never amend the spec to absorb a bug. If the code is wrong, the code changes.
 
 When the user says the walkthrough passed — "done", "done US-NN", or any plain confirmation — close the story out — without being asked:
 
-1. **Has the code changed since it was last verified?** Run `scripts/fingerprint.sh <specs-root>` and compare the hash with the last one recorded over a passing suite: the `Verified at:` of your latest report in this conversation, or, if you have none, the **Fingerprint** of the review document when its verdict is "ready for walkthrough".
-   - **Same hash** — nothing has changed since every criterion was checked and the whole suite passed. Don't check or run any of it again: tick the criteria that were waiting on the user's steps, now that you have their observed result, and go to step 3.
+1. **Has the code changed since it was last verified?** Run `scripts/fingerprint.sh <specs-root>` and compare the hash with the last one recorded over passing checks: the `Verified at:` of your latest report in this conversation, or, if you have none, the **Fingerprint** of the review document when its verdict is "ready for walkthrough".
+   - **Same hash** — nothing has changed since every criterion was checked and the story's checks passed. Don't check or run any of it again: tick the criteria that were waiting on the user's steps, now that you have their observed result, and go to step 3.
    - **Different hash, or none to compare with** — the walkthrough's feedback changed the code, or you cannot tell. Re-verify **every** acceptance criterion, including those ticked before the walkthrough; untick any that no longer hold; tick those that were waiting on the user's steps. Then step 2.
-2. Run lint and the whole test suite again, end-to-end included, and record the new fingerprint.
+2. Run the story's checks again and record the new fingerprint.
 3. Report: criteria ticked, any left unticked and why, lint and test output — or, when the hash matched, that nothing was rerun and the hash that shows why — amendments made and the stories they affect.
 4. If everything holds, say the story is done and offer to commit it. Never commit without being asked. If walkthrough feedback changed more than a line or two of code, offer `/review US-NN` first: those changes are unreviewed.
-5. If this was the feature's last open story, go through its `NOTES.md`. The file belongs to the feature, so no other feature will read it: an entry that holds beyond this feature — a fact an agent fixing a bug with no spec would need — belongs in the project's agent instructions. Propose those entries, rewritten in that file's style, and apply them only with approval: it is the user's file. Once the user has answered, delete `NOTES.md`: what outlives the feature is now in the agent instructions, and the rest would only go stale — no one updates it once the feature is closed. Report this step every time it runs, even when it has nothing to propose — "no entry to promote, `NOTES.md` deleted" — and say plainly when there was no `NOTES.md` at all. If this was not the feature's last open story, say so in one line, naming the stories still open: the user should know the step exists and when it will come.
+5. If this was the feature's last open story, go through its `NOTES.md`. The file belongs to the feature, so no other feature will read it: an entry that holds beyond this feature — a fact an agent fixing a bug with no spec would need — belongs in the project's agent instructions. Propose those entries, rewritten in that file's style, and apply them only with approval: it is the user's file. Once the user has answered, delete `NOTES.md`: what outlives the feature is now in the agent instructions, and the rest would only go stale — no one updates it once the feature is closed. Report this step every time it runs, even when it has nothing to propose — "no entry to promote, `NOTES.md` deleted" — and say plainly when there was no `NOTES.md` at all. Then point at the next step: once the feature's stories are committed, run `/pr` in a clean context — it runs the whole suite, end-to-end included, and prepares the pull request. If this was not the feature's last open story, say so in one line, naming the stories still open: the user should know the step exists and when it will come.
+
+## After the PR check
+
+`/pr` runs once per feature, after its last story closes: lint and the whole suite, end-to-end included, on the branch brought up to date with the main branch. It writes `pr-check.md` in the feature folder and fixes nothing. Each finding names the story it goes to — the story whose change broke the test, not necessarily the one whose scenario the test proves. This run answers the findings that name this story; read the document whole first, since another story's finding may touch the same code.
+
+The story is closed, but the rules of "Build it" hold as before — above all, **a scenario test is not yours to change**, whichever story it belongs to. For a failing test, decide first which case it is:
+
+- **This story's code broke behavior another scenario still promises** — the test is right: fix the code.
+- **This story's spec deliberately changed that behavior** — its decisions or scenarios say the old behavior goes, and the plan should have listed the test under **Existing tests this story changes**. Send the test, the scenario that supersedes it and the PR check's finding to the test-writer; watch it fail for the new behavior, then pass. Say in your report that the plan missed it.
+- **The two specs contradict each other** — neither code nor test is wrong; the specs are. Stop and report it: an amendment is the user's.
+- **A test that fails or passes depending on the run** — don't skip it or loosen it. Report it with the runs that show it.
+
+Other findings — leftovers, a change outside the Scope — fix as in "Build it", or dispute them with a reason.
+
+Re-verify every criterion the fix could touch, and untick any that no longer hold. Run the story's checks, plus every end-to-end test the PR check reported failing. Fill each finding's **Status** in `pr-check.md` — `fixed`, or `disputed — <reason>` — and edit nothing else in it. Report as after the review, then offer to commit — the PR check runs on committed code. If the fix changed more than a line or two, offer `/review US-NN` first: it is unreviewed. The next step is `/pr` again, in a clean context.

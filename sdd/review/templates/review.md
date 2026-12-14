@@ -29,7 +29,8 @@ the expected answer.>
 | Level | Command | Result |
 |---|---|---|
 | lint | `<command>` | pass \| <N> errors |
-| <unit \| integration \| end-to-end> | `<command>` | <passed / total> |
+| <unit \| integration> | `<command>` | <passed / total> |
+| end-to-end | `<command>`, with the test map's files only | <passed / total> |
 
 ---
 

@@ -8,7 +8,7 @@ In this repository you'll find the skills I have developed and I'm using in my p
   2. [/add-note](#add-note)
   3. [/line-by-line](#line-by-line)
   4. [/map](#map)
-  5. [/spec, /plan, /build, /review](#spec-plan-build-review)
+  5. [/spec, /plan, /build, /review, /pr](#spec-plan-build-review-pr)
 
 ## Installing a skill
 
@@ -214,13 +214,15 @@ that is behind on its own sources as absent — a stale map is a confident wrong
 answer, which is worse than none.
 
 
-## /spec, /plan, /build, /review
+## /spec, /plan, /build, /review, /pr
 
 ### Purpose
 
-Spec-driven development in four stages, with two human gates. One skill writes
+Spec-driven development in five stages, with two human gates. One skill writes
 the specification, a second turns one story into an implementation plan, a
-third builds it, a fourth reviews the build before you try it. Project-agnostic.
+third builds it, a fourth reviews the build before you try it. Once a feature's
+last story is closed, a fifth runs the whole suite on the feature and opens its
+pull request. Project-agnostic.
 
 | Stage | Skill | Writes | Reads |
 |---|---|---|---|
@@ -228,6 +230,7 @@ third builds it, a fourth reviews the build before you try it. Project-agnostic.
 | 2 | `plan` | `US-NN-*-plan.md` | one spec + the repo |
 | 3 | `build` | tests, then code | one spec + its plan |
 | 4 | `review` | `US-NN-*-review.md` | one spec + its plan + the diff |
+| 5 | `pr` — once per feature | `pr-check.md`, then the pull request | every spec of the feature + the branch |
 
 One folder per feature, one folder per story inside it, so everything about a
 story sits in a single directory:
@@ -235,6 +238,7 @@ story sits in a single directory:
 ```
 docs/specs/FEAT-multi-library/
   README.md                            # feature overview + ordered story table
+  pr-check.md                          # written by /pr
   US-01-library-scoped-reads/
     US-01-library-scoped-reads-spec.md
     US-01-library-scoped-reads-plan.md
@@ -249,7 +253,7 @@ required to record its own decisions and the alternatives it rejected.
 
 ### Setup
 
-Install all four as described in [Installing a skill](#installing-a-skill);
+Install all five as described in [Installing a skill](#installing-a-skill);
 they are meant to be used together. `story`, which chains the last three, and `quick`, the short path for a small
 change, are optional and must sit beside them: they find the other skills'
 files as siblings of their own folder. The first run in a new project writes
@@ -287,11 +291,12 @@ ones.
 /build US-01                (clean context)
     → a test-writer agent turns each scenario into a test; all fail
     → builds it until they pass, without editing them
-    → runs every test level, ticks the criteria, runs what it can of the
+    → runs lint, every lower test level whole and the story's own
+      end-to-end tests, ticks the criteria, runs what it can of the
       walkthrough and records what each step produced
 
 /review US-01               (clean context)
-    → reruns the suite, re-checks every ticked criterion, unticks what doesn't hold
+    → reruns the story's checks, re-checks every ticked criterion, unticks what doesn't hold
     → reads each scenario's test against the scenario, the diff against the
       spec's decisions, the plan's design choices and the project's rules
     → writes US-01-…-review.md; fixes nothing
@@ -306,6 +311,14 @@ ones.
     → if the code changed since it was last verified: re-verifies every
       criterion, reruns lint and tests. If not — same fingerprint — reruns
       nothing. Either way you commit, when you have looked at it
+
+/pr                         (clean context, once the feature's last story is closed)
+    → brings the branch up to date with main, with your approval
+    → runs lint and the whole suite, end-to-end included — once per feature
+    → names, for each failing test, the story whose change broke it
+    → writes pr-check.md; fixes nothing
+    → ends with "back to build" — /build US-NN on the PR check, then /pr again —
+      or a drafted pull request, pushed and opened once you say so
 ```
 
 Repeat from `/plan` per story, reading each spec before planning it. Re-run
@@ -452,7 +465,7 @@ spec says; the walkthrough is where you find out the spec says what you meant.
 Build ticks its own checkboxes, and an agent judging its own work judges what it
 built — the reason tests come from a separate agent applies to the ticks too.
 Review starts cold with the spec, the plan and the diff, never build's reasoning
-or report. It reruns the suite, unticks any criterion that doesn't hold, and
+or report. It reruns the story's checks, unticks any criterion that doesn't hold, and
 checks what tests can't: that each scenario's test asserts every outcome the
 scenario names, that no non-goal was built, that design choices the plan didn't
 list didn't slip in. It writes findings and fixes nothing — a reviewer that
@@ -460,6 +473,16 @@ fixes is a second implementer. Build answers each finding, or disputes it with a
 reason; a dispute review still holds goes to you. Review comes before the
 walkthrough so your time goes on code already checked against the spec — and it
 never replaces the walkthrough, because every agent takes the spec as the truth.
+
+**The whole end-to-end suite runs once per feature, not once per story.** It is
+slow and grows with every feature; run at the end of build, by each review round
+and again at close-out, it cost most of a story's time. A story runs lint and
+every lower test level whole — cheap, and where most breakage shows — and only
+its own end-to-end test files. `/pr` runs everything once, in a clean context,
+on the branch brought up to date with main: the code that will be merged. A
+story that broke another's scenario is caught there and goes back to build on
+the story that broke it. The price: such a break surfaces at the end of the
+feature rather than at the end of the story.
 
 **The spec is written once and amended only by a human.** If implementation shows
 the spec is wrong, the stage stops and reports. A spec edited to match the code

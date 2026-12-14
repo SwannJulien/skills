@@ -5,7 +5,7 @@ description: Write specifications for a feature as a set of independently verifi
 
 # Spec
 
-First stage of a four-stage pipeline. Each stage hands off through a document, not through context:
+First stage of a five-stage pipeline. Each stage hands off through a document, not through context:
 
 | Stage | Skill | Writes | Reads |
 |---|---|---|---|
@@ -13,6 +13,7 @@ First stage of a four-stage pipeline. Each stage hands off through a document, n
 | 2 | `plan` | `US-NN-*-plan.md` | one spec + the repo |
 | 3 | `build` | tests, then code | one spec + its plan |
 | 4 | `review` | `US-NN-*-review.md` | one spec + its plan + the diff |
+| 5 | `pr` — once per feature | `pr-check.md`, then the pull request | every spec of the feature + the branch against main |
 
 Stages 2 to 4 also append to the feature's `NOTES.md`: durable facts about the code they found, one per entry with a pointer, so no later stage derives the same fact twice. Every stage reads it; agents only append to it, and the human deletes entries that stop being true. When the feature's last story closes, build promotes what holds beyond the feature to the agent instructions and deletes the file.
 
