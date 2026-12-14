@@ -145,7 +145,17 @@ Review writes `US-NN-<slug>-review.md` beside the spec and fixes nothing; its fi
 
 Notes and spec problems are the user's, not yours — leave them.
 
-Fill each finding's **Status** in the review document — `fixed`, or `disputed — <reason>` — and edit nothing else in it. Run the story's checks again, then report: each finding with what you did, their output with its new `Verified at: <hash>` if it passed, and the next step — `/review US-NN` again while any blocking finding was fixed or disputed, otherwise the user's walkthrough.
+Fill each finding's **Status** in the review document — `fixed`, or `disputed — <reason>` — and edit nothing else in it. Run the story's checks again, then report: each finding with what you did, their output with its new `Verified at: <hash>` if it passed, and the next step — `/review US-NN` again while any blocking finding was fixed or disputed, otherwise the user's walkthrough, with the system prepared for it as below.
+
+## Prepare the walkthrough
+
+The user's only work at the walkthrough is the walkthrough itself. Whoever hands the story over for it — review when its verdict is "ready for your walkthrough", this skill once the review's findings are answered or a walkthrough fix is in, the story and quick skills — first leaves the system ready to drive:
+
+1. **Running, on the code as it stands.** Start it as the agent instructions say, so that it outlives your turn — detached, or as a background process — never in the foreground of a command that dies when you finish. If it is already running — the end-to-end tests started it — reuse it, but restart it if it started before the last code change and does not reload by itself. If the instructions say to ask before starting it, ask once, in the handover, and start it on the answer.
+2. **From the walkthrough's starting state.** The end-to-end tests leave data behind. Put the state back to its known starting point and load the walkthrough's setup — the accounts and data the conventions file's **End-to-end walkthrough** section names — with the project's own commands.
+3. **Checked.** Reach the walkthrough's interface the way its first step does — load the page, call the endpoint, run the binary — and see it answer. A system that does not answer is not ready: say what failed, with its output, instead of handing over as if it were.
+
+The handover then opens with what the user needs to begin: where to go (the URL, or the command), the accounts and data loaded, and the command that stops what you started. Where something cannot be made ready — a service you must not start, a credential only the user has — say exactly what is missing and the command that would do it. Leave the system running until the user is done with it: at the close-out, say it is still up and how to stop it, and stop it only if they ask.
 
 ## After the user's walkthrough
 
@@ -155,7 +165,7 @@ The report is not the end of the story. Once review says the story is ready, the
 
 Before changing anything, say which kind it is — the two need different fixes:
 
-- **A bug** — the code does not do what the spec says, and a scenario's test passed anyway, so that test is too weak. Send the scenario, the user's observation and the test back to the test-writer to strengthen it; watch it fail; then fix the code. Re-verify every criterion the fix could have touched, and untick any that no longer hold.
+- **A bug** — the code does not do what the spec says, and a scenario's test passed anyway, so that test is too weak. Send the scenario, the user's observation and the test back to the test-writer to strengthen it; watch it fail; then fix the code. Re-verify every criterion the fix could have touched, and untick any that no longer hold. Then prepare the walkthrough again, so the user retries the step on the fixed code.
 - **A change of expectation** — the code does what the spec says, and the user now wants something else. Fixing only the code leaves the spec describing behavior that no longer exists, and the next story is planned against it. Treat it as an amendment.
 
 If you can't tell which it is, quote the scenario or criterion and ask.
@@ -180,7 +190,7 @@ When the user says the walkthrough passed — "done", "done US-NN", or any plain
    - **Same hash** — nothing has changed since every criterion was checked and the story's checks passed. Don't check or run any of it again: tick the criteria that were waiting on the user's steps, now that you have their observed result, and go to step 3.
    - **Different hash, or none to compare with** — the walkthrough's feedback changed the code, or you cannot tell. Re-verify **every** acceptance criterion, including those ticked before the walkthrough; untick any that no longer hold; tick those that were waiting on the user's steps. Then step 2.
 2. Run the story's checks again and record the new fingerprint.
-3. Report: criteria ticked, any left unticked and why, lint and test output — or, when the hash matched, that nothing was rerun and the hash that shows why — amendments made and the stories they affect.
+3. Report: criteria ticked, any left unticked and why, lint and test output — or, when the hash matched, that nothing was rerun and the hash that shows why — amendments made and the stories they affect, and whether the walkthrough's system is still running, with the command that stops it.
 4. If everything holds, say the story is done and offer to commit it. Never commit without being asked. If walkthrough feedback changed more than a line or two of code, offer `/review US-NN` first: those changes are unreviewed.
 5. If this was the feature's last open story, go through its `NOTES.md`. The file belongs to the feature, so no other feature will read it: an entry that holds beyond this feature — a fact an agent fixing a bug with no spec would need — belongs in the project's agent instructions. Propose those entries, rewritten in that file's style, and apply them only with approval: it is the user's file. Once the user has answered, delete `NOTES.md`: what outlives the feature is now in the agent instructions, and the rest would only go stale — no one updates it once the feature is closed. Report this step every time it runs, even when it has nothing to propose — "no entry to promote, `NOTES.md` deleted" — and say plainly when there was no `NOTES.md` at all.
 6. On the same last story, go through the feature's decisions: the README's **Decisions that span the whole feature**, and each story's **Decisions and non-goals**. Once the feature is closed its specs are history — `/pr` removes them before the pull request opens — and no one reads them before changing this code again, so a decision that will still bind later work is lost there. Propose an ADR for each one that is hard to reverse, surprising without context, and the result of a real trade-off; a non-goal qualifies when someone would otherwise build it later. Draft each in one to three sentences — context, decision, why — with the rejected option when it is worth remembering, and write it only with approval, into the project's ADR directory (`docs/adr/`, `docs/decisions/`, or whatever the repo uses; propose `docs/adr/` if there is none), numbered after the highest existing one. Most decisions fail one of the three tests: report this step even when it proposes nothing.

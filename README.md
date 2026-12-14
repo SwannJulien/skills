@@ -300,7 +300,8 @@ ones.
     → reads each scenario's test against the scenario, the diff against the
       spec's decisions, the plan's design choices and the project's rules
     → writes US-01-…-review.md; fixes nothing
-    → ends with "ready for your walkthrough" or "back to build"
+    → ends with "ready for your walkthrough" — the app already running, its
+      walkthrough data loaded — or "back to build"
 
 /build US-01                (answers the review, if anything is blocking)
     → fixes each finding, or disputes it with a reason; /review again
@@ -338,8 +339,10 @@ you, from an approved spec to "ready for your walkthrough":
     → build, in this session        test-writer subagent included
     → review, in a fresh subagent   never told anything about the build
     → answers the findings, reviews again — two rounds at most
-    → hands over: each walkthrough step with what build observed, what is
-      left for you, what the review found and what became of it
+    → starts the app on the final code, loads the walkthrough's data
+    → hands over: where to go, each walkthrough step with what build
+      observed, what is left for you, what the review found and what became
+      of it
 
   you: perform the walkthrough, report each point   ← gate 2, unchanged
 ```
@@ -369,7 +372,8 @@ you.
     → three questions at most, then writes the spec
   you: read the scenarios, shown in full, approve   ← gate 1, unchanged
     → writes the plan, has the tests written first, builds
-    → hands over the walkthrough, and what a review would have looked at
+    → starts the app, loads the walkthrough's data, hands over the
+      walkthrough, and what a review would have looked at
   you: perform the walkthrough                      ← gate 2, unchanged
 ```
 

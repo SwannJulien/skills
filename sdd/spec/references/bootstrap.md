@@ -25,7 +25,7 @@ can hold them however it likes, and a fact that does not apply to this project
 |---|---|
 | The language documents are written in, if not English | spec and plan write documents; agents default to English |
 | How to build, lint and test — per test level, and how to run a single test file | build verifies by running these, not by reading its diff; a story runs only its own end-to-end test files |
-| How to run the system, and what must be running first | end-to-end tests and the walkthrough drive the running system |
+| How to run the system so it outlives the command that started it, what must be running first, and how to stop it | end-to-end tests and the walkthrough drive the running system, which the agents start before handing the walkthrough over |
 | How to put the system's state back to a known starting point, if it has any | every end-to-end test and walkthrough starts from it |
 | How that state's shape is changed safely, if the project has rules about it | stories that change it must follow them |
 | What must not be run without asking | build runs commands unattended |

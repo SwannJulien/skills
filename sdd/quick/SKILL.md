@@ -89,7 +89,7 @@ Follow the build skill from "Tests first" to "Verify", whole: the test-writer is
 
 ## 8. Hand over for the walkthrough
 
-No review stage runs. Give the user build's report, with:
+No review stage runs. Prepare the walkthrough, as the build skill's "Prepare the walkthrough" says, then give the user build's report, opening with where to go, the accounts and data loaded and how to stop the system, and with:
 
 - each walkthrough step and what it produced when you performed it, and the steps only they can perform;
 - criteria left unticked, each with its reason;

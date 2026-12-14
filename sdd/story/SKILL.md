@@ -93,15 +93,18 @@ At most **two rounds** on your own. If the second review still has a blocking fi
 
 ## 4. Hand over for the walkthrough
 
+First prepare the walkthrough, as the build skill's "Prepare the walkthrough" says: the system running on the code as it stands, from the walkthrough's starting state, checked to answer. The review subagent did not — the should-fix answers and the reruns came after it.
+
 This is the message the user reads; everything before it was progress notes. It contains:
 
-1. **What ran** — one line: plan, build, how many review rounds.
-2. **The walkthrough** — a link to the spec's **End-to-end verification**; each step with what build observed when it performed it; the steps only the user can perform, and what they should see.
-3. **Criteria left unticked**, each with its reason.
-4. **What needs their eye** — build's departures from the plan; the review's findings and what became of each (`fixed`, `disputed`); its notes and spec problems, which are theirs; any design choice still to decide.
-5. **Lint and tests** — the result of the last run, failures with their output.
-6. **Entries appended to `NOTES.md`**, by any stage.
-7. **How to close the story** — always, last, in plain words: the story is not closed until the user answers here. Either feedback on a step, or just **"done"**. That answer runs the close-out: the criteria waiting on their steps get ticked, the code is re-verified if it changed, the commit is offered — and on the feature's last story, the `NOTES.md` entries worth keeping are proposed for the agent instructions and the file is deleted, the decisions that outlive the feature are proposed as ADRs, and `/pr` is next. Committing without answering skips all of it.
+1. **Ready to drive** — where to go, the accounts and data loaded, the command that stops it; or what could not be made ready, and why.
+2. **What ran** — one line: plan, build, how many review rounds.
+3. **The walkthrough** — a link to the spec's **End-to-end verification**; each step with what build observed when it performed it; the steps only the user can perform, and what they should see.
+4. **Criteria left unticked**, each with its reason.
+5. **What needs their eye** — build's departures from the plan; the review's findings and what became of each (`fixed`, `disputed`); its notes and spec problems, which are theirs; any design choice still to decide.
+6. **Lint and tests** — the result of the last run, failures with their output.
+7. **Entries appended to `NOTES.md`**, by any stage.
+8. **How to close the story** — always, last, in plain words: the story is not closed until the user answers here. Either feedback on a step, or just **"done"**. That answer runs the close-out: the criteria waiting on their steps get ticked, the code is re-verified if it changed, the commit is offered — and on the feature's last story, the `NOTES.md` entries worth keeping are proposed for the agent instructions and the file is deleted, the decisions that outlive the feature are proposed as ADRs, and `/pr` is next. Committing without answering skips all of it.
 
 Then wait. The user's answer — feedback on a step, or "done" — is handled by the build skill's "After the user's walkthrough", in this session, as written.
 
