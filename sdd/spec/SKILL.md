@@ -38,8 +38,9 @@ Find out, at minimum:
 - Which files, tables, endpoints and components this feature touches, and what they currently do.
 - What already exists that the user may not realise exists (half-built, or built and broken).
 - The project's own documented rules and hazards (`CLAUDE.md`, `AGENTS.md`, `docs/`, ADRs). These constrain the spec and belong in it. But on what the system is and how it is built — structure, naming, existing behavior — the code is the source of truth: where a document's description disagrees with it, quote the code in Context and report the contradiction to the user. A document's explicit requirements — a *must* or *never*, a stated constraint, a declared migration — still constrain the spec, even where the code falls short of them.
+- What the system does today, read in the code and its tests: a test named after a rule is that rule, now. Two kinds of document only describe it, and lose to the tests where they disagree — a page that restates rules (business rules, a wiki), and the specs of closed features, which say what was asked then; later features and fixes have moved on since. Read an old spec for the reasons behind a behavior, never as its description. The ADRs are the decisions that still hold.
 - When you are adding to or amending a feature that already has stories, its `NOTES.md`: what plan, build and review found in this code. An entry that bears on a new story belongs in that story's Context or **Watch out for**, quoted with its pointer.
-- How the thing is verified today: the test levels and harnesses in `.claude/spec/conventions.md`, the existing tests that cover what this feature touches, and the walkthrough interface.
+- How the thing is verified today: the test levels and harnesses in `.claude/spec/conventions.md`, the existing tests that cover what this feature touches — quote their names in Context, they are the current rules — and the walkthrough interface.
 
 Read the actual code, not just file names. The best specs quote the code that is wrong; the worst paraphrase it from a distance.
 
@@ -88,7 +89,7 @@ Keep it moving. If the answer to a closed question is obvious from what the user
 - **Probe boundaries with concrete scenarios.** Invent the case that forces a choice: "a member with two holds returns a copy — which hold is served?" The answers become the spec's scenarios.
 - **Cross-check against the code.** "You said partial cancellation is possible; the code cancels whole orders. Which is right?"
 
-When a term resolves, write it into the glossary **at once**, in the format of `templates/glossary.md` — not in a batch at the end. Create the file lazily, when the first term resolves. Where the code already names the concept, that name is what identifiers keep: if the term the user settles on differs, add the code's name to the entry as _In code_, so plan and build can map one to the other. The glossary holds vocabulary only: no behavior, no decisions, no implementation. Those belong in the spec documents.
+When a term resolves, write it into the glossary **at once**, in the format of `templates/glossary.md` — not in a batch at the end. Create the file lazily, when the first term resolves. Where the code already names the concept, that name is what identifiers keep: if the term the user settles on differs, add the code's name to the entry as _In code_, so plan and build can map one to the other. The glossary holds vocabulary only. A sentence saying when something happens, who may do it or what follows from it is a rule: it becomes a scenario, never part of a definition — the scenario's test keeps it true, a glossary sentence goes stale unnoticed. A decision belongs in **Decisions and non-goals**, an implementation detail nowhere. What a term *is* stays, its relations to other terms included: "every copy belongs to exactly one library" is a definition, "a loan becomes overdue the day after its due date" is a rule.
 
 ### When to stop
 
@@ -173,6 +174,7 @@ Each section has exactly one job. The whole value of this format is that nothing
 
 Rules that follow from it:
 
+- **A scenario's title states its rule**, as a sentence true on its own: "a returned copy serves its library's queue", not "return with a queue" or "second failure case". Build names the scenario's test after it, and the test outlives this document: once the feature is closed, the test's name is where the rule is read.
 - **A scenario must be falsifiable by a single observation.** "The system is secure" is not a scenario. "A librarian from another library gets 403" is.
 - **Every scenario becomes an automated test**, so the observation must be one a test can make: a status code, a row in a table, a text on the screen, a message on a queue. Write text the user reads verbatim. A judgement only a human can make — "looks right", "feels fast" — is not a scenario; it belongs in the end-to-end verification.
 - **Scenarios cover failure and edge cases**, not just the happy path. A spec with only happy paths is a wish.
@@ -185,6 +187,8 @@ Rules that follow from it:
 Before handing back, verify each document:
 
 - [ ] Every scenario is falsifiable by a single observation, and that observation can be made by an automated test.
+- [ ] Every scenario's title states its rule and reads true without the story around it.
+- [ ] No glossary entry written in this session states a rule.
 - [ ] No scenario is restated in the acceptance criteria.
 - [ ] Failure and edge cases are covered, not just the happy path.
 - [ ] The scenarios together deliver the story's "so that": a reader who saw only these scenarios pass would believe the problem solved. If not, a scenario is missing or the story is mis-stated.

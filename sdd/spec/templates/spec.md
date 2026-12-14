@@ -68,7 +68,7 @@ will not find, and where it lives instead>.
 <Every externally observable behavior, one scenario per decision. Failure and
 edge cases included. This is the only section that describes behavior.>
 
-### Scenario: <the observable outcome, stated as fact>
+### Scenario: <the rule, as a sentence true on its own — it becomes the test's name>
 
 ```gherkin
 Given <the precondition, concretely>

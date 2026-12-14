@@ -73,6 +73,8 @@ The code is the source of truth for how things are done here. Judge the diff aga
 
 Look hardest for what the tests can't see: security and correctness defects, an error swallowed, a query built from input, a migration that can't be undone, a command the agent instructions say must not be run. A defect copied from the code next door is still a defect. So is walking into a trap the feature's `NOTES.md` records.
 
+Look also at where the story wrote things down. Behavior is written once, in the code and its tests: a rule the diff also describes in a document — the agent instructions, the glossary, a README, a rules page — is a copy that will go stale unnoticed, and so is a glossary entry that states a rule rather than a meaning. A comment that cites a spec, a story or a section of a document, instead of giving its reason, will point at history once the feature is closed; naming an ADR is fine.
+
 If your agent has a code-review command, you may run it on the story's files as an extra pass; its findings go through the same classification below.
 
 ### 6. The story's checks
@@ -86,7 +88,7 @@ If everything passed, run `../build/scripts/fingerprint.sh <specs-root>` — in 
 | Kind | Meaning | Goes to |
 |---|---|---|
 | **Blocking** | a criterion that doesn't hold, a test that doesn't prove its scenario, a non-goal built, a defect, a binding rule broken, a failing check | build, before the walkthrough |
-| **Should fix** | a convention not followed, an unlisted design choice, scope creep, an unreported departure | build, or the user waves it through |
+| **Should fix** | a convention not followed, an unlisted design choice, scope creep, an unreported departure, a rule copied into a document, a comment citing a spec | build, or the user waves it through |
 | **Note** | a document that disagrees with the code, a problem outside the story, something you deliberately left alone | the user |
 | **Spec problem** | the code does what the spec says and the spec looks wrong | the user, as a possible amendment — never fixed here |
 
@@ -115,5 +117,5 @@ When a review document already exists, build has answered it. Check its findings
 
 End with exactly one of:
 
-- **Ready for your walkthrough.** Only when nothing is blocking. List any should-fix findings for the user to send to build or wave through, then point at the spec's **End-to-end verification** section: the user performs it, or reads the observed result of every step build recorded and judges each against what they meant. Then say, in plain words, that the story is not closed yet: the user takes the outcome back to build — feedback on a step, or **"done US-NN"** — and that answer runs the close-out (criteria ticked, commit offered, and on the feature's last story `NOTES.md` promoted and deleted). Committing without it skips all of that.
+- **Ready for your walkthrough.** Only when nothing is blocking. List any should-fix findings for the user to send to build or wave through, then point at the spec's **End-to-end verification** section: the user performs it, or reads the observed result of every step build recorded and judges each against what they meant. Then say, in plain words, that the story is not closed yet: the user takes the outcome back to build — feedback on a step, or **"done US-NN"** — and that answer runs the close-out (criteria ticked, commit offered, and on the feature's last story `NOTES.md` promoted and deleted, and the decisions that outlive the feature proposed as ADRs). Committing without it skips all of that.
 - **Back to build:** the blocking findings, numbered. The user runs `/build US-NN` on the review — in build's session or a new one — then `/review US-NN` again.

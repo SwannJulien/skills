@@ -94,7 +94,7 @@ No review stage runs. Give the user build's report, with:
 - each walkthrough step and what it produced when you performed it, and the steps only they can perform;
 - criteria left unticked, each with its reason;
 - **what a review would have looked at and nobody did**: any step where you left the plan, any scenario test you sent back to the test-writer, anything you noticed and left alone;
-- **how to close the story** — always, last, in plain words: the story is not closed until the user answers here, with feedback on a step or just **"done"**. That answer runs the build skill's close-out — criteria ticked, the commit offered, and on the feature's last story the `NOTES.md` entries proposed for the agent instructions, the file deleted, and `/pr` pointed at — it runs the whole suite, end-to-end included. Committing without answering skips all of it.
+- **how to close the story** — always, last, in plain words: the story is not closed until the user answers here, with feedback on a step or just **"done"**. That answer runs the build skill's close-out — criteria ticked, the commit offered, and on the feature's last story the `NOTES.md` entries proposed for the agent instructions, the file deleted, the decisions that outlive the feature proposed as ADRs, and `/pr` pointed at — it runs the whole suite, end-to-end included. Committing without answering skips all of it.
 
 Offer `/review US-NN` if that last list is not empty — the documents are the ones it expects. Then wait: the user's answer is handled by the build skill's "After the user's walkthrough", in this session, as written.
 
