@@ -1,6 +1,7 @@
 ---
 name: build
 description: Implement one user story from its approved specification (a US-NN-*-spec.md document) and its plan, then tick off its acceptance criteria and run its end-to-end verification. Use when the user wants a specced and planned story built ("build US-03", "implement this story", "/build"). Third stage of spec-driven development — has a separate agent write failing tests from the spec's scenarios, writes the code that makes them pass without touching them, runs lint, the lower test levels whole and the story's own end-to-end tests, reports which criteria it could not verify, then answers the review's findings ("fix the review of US-03") and the pull-request check's ("fix the PR check of feat-03"), handles the user's walkthrough feedback and closes the story out when they confirm it ("done", "done US-03", "walkthrough OK", "step 2 of US-03 isn't right"). Not for compiling or running the project, and not for feature work that has no spec.
+model: sonnet
 ---
 
 # Build

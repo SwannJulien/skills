@@ -1,6 +1,7 @@
 ---
 name: story
 description: Take one approved user story (a US-NN-*-spec.md document) from plan to "ready for your walkthrough" in a single session — plan, build, review and the fixes the review asks for — stopping only where the user's judgment is needed. Use when the user wants a specced story carried through without launching each stage themselves ("/story US-03", "run US-03 end to end", "take US-03 to the walkthrough", "carry on with US-03"). Orchestrates the plan, build and review skills and adds no rule of its own — plan and review run in subagents with a clean context, build runs in this session. Not for writing the spec (the spec skill), and not for work that has no spec.
+model: sonnet
 ---
 
 # Story
@@ -16,12 +17,12 @@ One story per run, like every stage.
 | Stage | Runs in | Model | Why |
 |---|---|---|---|
 | `plan` | a subagent | the most capable | starts cold from the spec; its exploration of the code stays out of this context |
-| `build` | this session | this session's | it is the implementer, it dispatches the test-writer, and the user's walkthrough feedback comes back here |
+| `build` | this session | a lighter one — `sonnet`, set in this skill's frontmatter | it is the implementer, it dispatches the test-writer, and the user's walkthrough feedback comes back here |
 | `review` | a fresh subagent, every round | the most capable | it must never see what build did or why |
 
 The clean context each stage was designed around is kept: a subagent sees its brief and the files, nothing of this conversation.
 
-**The models differ on purpose.** Working out a route through code as it is, and judging a diff against a spec, are reasoning work; following a good plan against failing tests is not, and a lighter model does it well. So this skill is meant to be launched in a session running the model the user builds with, and it dispatches plan and review on the most capable model the agent offers — on Claude Code, `model: opus` on the dispatch, from a Sonnet session. A reviewer on a different model from the implementer is also a little less likely to share its blind spots. The test-writer stays on the session's model, as the build skill dispatches it.
+**The models differ on purpose.** Working out a route through code as it is, and judging a diff against a spec, are reasoning work; following a good plan against failing tests is not, and a lighter model does it well. So this skill, and the build skill, pin the session to a lighter model while they run — on Claude Code, `model: sonnet` in their frontmatter, whatever model the session was started on — and this skill dispatches plan and review on the most capable model the agent offers: `model: opus` on the dispatch. A reviewer on a different model from the implementer is also a little less likely to share its blind spots. The test-writer stays on the session's model, as the build skill dispatches it.
 
 If your agent cannot choose a subagent's model, say so in your first line — plan and review will run on the session's model, and the user may prefer to run them themselves.
 
