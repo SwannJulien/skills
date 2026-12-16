@@ -86,7 +86,7 @@ Each finding gets a number, the test or file, what is wrong, the evidence, and t
 
 ## Write the check
 
-Use `templates/pr-check.md`, in the doc language set in the agent instructions, as `feat-NN-<feature-slug>/pr-check.md`. It records the branch and the main-branch commit it was checked against, the suite output, and the findings by kind.
+Use `templates/pr-check.md`, in English whatever the doc language, as `feat-NN-<feature-slug>/pr-check.md`. It is a working document between this skill and build, never committed: its final round ends up in the pull request's body (see "The pull request"). It records the branch and the main-branch commit it was checked against, the suite output, and the findings by kind.
 
 ### A second round
 
@@ -102,20 +102,21 @@ Draft the title and the body from the feature `README.md` and the specs, in the 
 - the stories, each with its one-line user story and a link to its spec **at the last commit that holds it** — a permalink with the commit hash on the host (`<repo URL>/blob/<hash>/<path>` on GitHub), since the folder is removed before the pull request opens;
 - the decisions that span the feature, from its `README.md`;
 - the checks: lint and every test level with their result, end-to-end whole included;
-- the notes and waved-through findings a human reviewer should know about.
+- the notes and waved-through findings a human reviewer should know about;
+- the PR check itself, last: the whole `pr-check.md` of the final round, in English as written, inside a collapsed `<details><summary>PR check (round N)</summary>` block. Drop its "← Feature" link and the note addressed to build: the folder they point at is gone.
 
-Show the draft, then ask, in one question: commit `pr-check.md` to the branch — it records what was checked — or leave it out; remove the feature's folder in a last commit; push the branch; open the pull request against the main branch. **Never push or open it without that answer**: it is visible to others. Never merge it: the user merges it on the host, and that merge is what lets the next feature start — the spec skill refuses a new one while a feature branch waits.
+Show the draft, then ask, in one question: remove the feature's folder in a last commit; push the branch; open the pull request against the main branch. **Never push or open it without that answer**: it is visible to others. Never merge it: the user merges it on the host, and that merge is what lets the next feature start — the spec skill refuses a new one while a feature branch waits.
 
-**Removing the specs.** Once a feature is merged its specs are history: what outlives it is already in the tests, the glossary, the ADRs and the agent instructions, and a spec left in the tree is a description of behavior that later work will contradict while agents still find it. So the main branch never receives them. Delete the whole `feat-NN-<feature-slug>/` folder, `pr-check.md` included, in its own commit whose message names `feat-NN` and the feature. The specs stay in the branch's history and in the pull request, where the body's permalinks point. If the user declines, leave the folder and say that it will reach the main branch.
+**Removing the specs.** Once a feature is merged its specs are history: what outlives it is already in the tests, the glossary, the ADRs and the agent instructions, and a spec left in the tree is a description of behavior that later work will contradict while agents still find it. So the main branch never receives them. Delete the whole `feat-NN-<feature-slug>/` folder in its own commit whose message names `feat-NN` and the feature, and delete the uncommitted `pr-check.md` from disk with it: its content now lives in the pull request's body. The specs stay in the branch's history and in the pull request, where the body's permalinks point. If the user declines, leave the folder and say that it will reach the main branch.
 
-Open the pull request with the host's command-line tool, `gh` on GitHub. If one is already open for the branch — a second round after a change request — pushing updates it: don't open another. If there is no tool, or no remote, give the title and body ready to paste.
+Open the pull request with the host's command-line tool, `gh` on GitHub: write the body to a file in the scratchpad, then `gh pr create --base <main> --head <branch> --title "<title>" --body-file <file>`, and give the link it prints. Check `gh auth status` before the user's answer, not after: if it is not logged in, the login is the user's (`gh auth login`, interactive) — ask for it with the question, never work around it with a token of your own. First `gh pr list --head <branch> --state open`: if one is already open — a second round after a change request — pushing updates it; don't open another, and update its body with `gh pr edit <number> --body-file <file>` so the PR check it carries is the latest round. If there is no tool, or no remote, give the title and body ready to paste.
 
 ## Report
 
 - The feature, the branch, and the main-branch commit it was checked against; whether it was brought up to date.
 - Lint and tests per level, failures with their output.
 - The findings, blocking first, one line each, with the story each goes to.
-- The path of `pr-check.md`.
+- The path of `pr-check.md`, which stays uncommitted.
 
 End with exactly one of:
 
