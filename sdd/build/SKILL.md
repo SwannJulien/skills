@@ -141,6 +141,7 @@ End by pointing at the next step: **run `/review US-NN` in a clean context**, th
 Review writes `US-NN-<slug>-review.md` beside the spec and fixes nothing; its findings are yours to answer. Read it whole, then take every **blocking** and **should fix** finding in order:
 
 - **A weak test** — a scenario's test that does not assert what the scenario says. Send the scenario, the finding and the test to the test-writer to strengthen it; watch it fail; then fix the code if it fails for the behavior.
+- **A surviving mutant** — review's mutation testing found a line of yours that the code can change without any test noticing. If review filed it as a weak test, send it to the test-writer as above, with the mutation the tool made. A strengthened test may pass at once, since the code may already be right: then run the mutation tool on that file again and see the mutant killed. If review filed it as behavior no scenario asks for, remove that behavior rather than cover it. Either way, never write a test yourself to kill a mutant: a test written to make a line pass proves the code, not the spec.
 - **Anything else in the code** — fix it as in "Build it", and re-verify every criterion the fix could touch. A criterion review unticked is ticked again only once you have established it holds.
 - **A finding you believe is wrong** — don't fix it. Mark it disputed, with your reason and the evidence. You don't get to win the argument: the next review round judges it, and a dispute it still holds goes to the user.
 

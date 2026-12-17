@@ -32,6 +32,17 @@ the expected answer.>
 | <unit \| integration> | `<command>` | <passed / total> |
 | end-to-end | `<command>`, with the test map's files only | <passed / total> |
 
+## Mutation testing
+
+<The command run and the files it targeted; or "skipped — no tool declared in
+the conventions" or "skipped — a check failed". Then every mutant that
+survived on a line the story added or changed, with the finding it became, or
+"left alone" and why. "None survived" is the expected answer.>
+
+| Where | Change the tool made | Became |
+|---|---|---|
+| `<path>:<line>` | <the mutation, as the tool describes it> | <B1, S2, P1 \| left alone — reason> |
+
 ---
 
 ## Findings

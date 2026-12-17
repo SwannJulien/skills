@@ -1,6 +1,6 @@
 ---
 name: review
-description: Review one built user story (a US-NN-*-spec.md document whose build has run) against its specification and plan, from a clean context, before the user's walkthrough. Use when the user wants a story's build checked ("review US-03", "check what build did", "/review"). Fourth stage of spec-driven development — reads the spec, the plan and the diff, never the build conversation; checks every ticked criterion by running something, checks each scenario's test asserts what the scenario says, checks the diff against the spec's decisions, the plan's design choices and the project's rules; unticks what does not hold, writes a sibling review document, and fixes nothing. Not for reviewing code that has no spec, and not a substitute for the user's walkthrough.
+description: Review one built user story (a US-NN-*-spec.md document whose build has run) against its specification and plan, from a clean context, before the user's walkthrough. Use when the user wants a story's build checked ("review US-03", "check what build did", "/review"). Fourth stage of spec-driven development — reads the spec, the plan and the diff, never the build conversation; checks every ticked criterion by running something, checks each scenario's test asserts what the scenario says, runs the project's mutation testing on the story's lines when the project declares a tool, checks the diff against the spec's decisions, the plan's design choices and the project's rules; unticks what does not hold, writes a sibling review document, and fixes nothing. Not for reviewing code that has no spec, and not a substitute for the user's walkthrough.
 ---
 
 # Review
@@ -28,7 +28,7 @@ Attribute every changed file to the story or not, from the spec's **Scope**, the
 ## Read before judging
 
 1. **The project's agent instructions** (`CLAUDE.md` or `.claude/CLAUDE.md`, `AGENTS.md`) — lint and test commands, how the app runs, house rules, and the commands that must not be run without asking. Respect that last list.
-2. **`.claude/spec/conventions.md`** — the test levels, and the glossary it names.
+2. **`.claude/spec/conventions.md`** — the test levels, the mutation-testing tool if any, and the glossary it names.
 3. **The feature's `NOTES.md`**, beside its `README.md`, if it exists — facts and traps earlier stages found in this code, each with a pointer.
 4. **The spec**, whole. Its criteria, scenarios and **Decisions and non-goals** are what you judge against.
 5. **The plan** — its **Design choices**, test map and steps. It tells you what build was meant to do, so you can see where it didn't and whether it said so.
@@ -81,6 +81,21 @@ If your agent has a code-review command, you may run it on the story's files as 
 
 Run the story's checks as the build skill's "Verify" defines them — lint, every test level below end-to-end whole, and at end-to-end only the files the plan's test map names — once, whatever build reported. The whole end-to-end suite is not yours: it runs once per feature, at `/pr`. Start the app if the end-to-end level needs it; if the instructions say to ask first, ask. Record the output. A failing check is blocking, even in another story's test.
 
+### 7. Mutation testing
+
+Check 2 judges by reading whether the tests check what the code does; mutation testing measures it. The tool changes the code one small edit at a time — a condition inverted, a call removed, a value returned empty — and runs the tests against each change. A change no test notices is a **surviving mutant**: a behavior of the code that nothing verifies.
+
+Run it only when `.claude/spec/conventions.md` declares a tool in its **Mutation testing** section, and only once the story's checks pass: against a failing suite its result means nothing. If the tool is `missing`, or the conventions file has no such section, skip it and say so in the review. Otherwise run it once, as the conventions say, on the production files the story changed and with the tests that cover them — not on the whole project.
+
+Keep only the mutants that survived on lines the story added or changed; the rest of each file belongs to other stories. Read each one's line, and file it under the kind that fits:
+
+- **The line serves a scenario whose test does not notice the change** — a weak test, blocking, as in check 2.
+- **The line serves no scenario** — behavior the spec does not ask for, as in check 3.
+- **The behavior matters, and no scenario covers it** — a spec problem: the user decides whether the spec gains a scenario.
+- **The change makes no difference anyone could observe** — a log line, an equivalent rewrite. List it in the review's mutation table as left alone; it is not a finding.
+
+Never count a score, and never treat a rate as a criterion: what matters is each surviving mutant, read in its line.
+
 If everything passed, run `../build/scripts/fingerprint.sh <specs-root>` — in the build skill's folder, beside this skill's — and record the hash as the review document's **Fingerprint**: one hash of the code as you reviewed it, the specs folder left out. Build's close-out compares it with the code as it stands after the walkthrough, and skips its own reruns when nothing changed. Over a failing check, write `none`.
 
 ## Classify every finding
@@ -112,6 +127,7 @@ When a review document already exists, build has answered it. Check its findings
 - Criteria you unticked, and why.
 - The findings, blocking first, one line each.
 - Lint and test output, including failures.
+- The mutation-testing run: the mutants that survived on the story's lines and what each became, or why it was skipped.
 - Changes you could not attribute to the story.
 - The entries you appended to `NOTES.md`.
 

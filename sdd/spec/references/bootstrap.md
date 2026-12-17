@@ -9,7 +9,7 @@ Two files carry what the stages need, and nothing is recorded in both:
 | File | Holds | Owner |
 |---|---|---|
 | The project's agent instructions (`CLAUDE.md` or `.claude/CLAUDE.md`, `AGENTS.md`) | the facts in Step 1, in whatever shape the project already uses | the user — every agent and every task reads it |
-| `.claude/spec/conventions.md` | where specs live, the layers a story can name, which test level proves what, how a walkthrough is performed, criteria every story carries | this skill — only spec, plan, build and review read it |
+| `.claude/spec/conventions.md` | where specs live, the layers a story can name, which test level proves what, the mutation-testing tool if any, how a walkthrough is performed, criteria every story carries | this skill — only spec, plan, build and review read it |
 
 The test for where a fact goes: **would an agent fixing a bug with no spec need
 it?** If yes, it belongs in the agent instructions.
@@ -51,6 +51,7 @@ stages detect commands from the repo themselves and say what they guessed.
 | Walkthrough setup | fixture files, seed and reset scripts, test accounts named in docs — the tools that put the system in a known state, never used to observe an outcome |
 | Test levels | existing test directories and their naming, test-runner configuration, browser-automation configuration, which levels CI runs |
 | End-to-end harness | what drives the app from outside — a browser-automation tool for a UI, an HTTP client for an API, the binary itself for a CLI — and what must be running first |
+| Mutation testing | a mutation-testing tool already in the manifests, build plugins or CI configuration: how to run it on a chosen set of files, where its report lands, which part of the code its tests can reach, and what must be running first |
 
 Ask only about what you could not determine.
 
@@ -60,6 +61,11 @@ spec skill opens the next feature with an enabler story that sets it up. Do not
 pick the tool silently: propose the conventional choice for this project's stack
 — whatever its ecosystem treats as the default — and let the user confirm it.
 These skills prescribe no stack.
+
+Mutation testing is different: it is optional, and its absence is no gap. If
+the project has no such tool, record `missing` and propose nothing: adding a
+dependency is the project's decision. Review skips the step while it is
+`missing`, and says so.
 
 ## File to write
 
@@ -118,6 +124,20 @@ end-to-end. The names are the project's own.>
   name or description, `feat-NN` being its feature's code, so a spec scenario
   can be found by searching the tests and a test names its feature
 
+## Mutation testing
+
+Review runs it once per story, on the files the story changed, and reports the
+mutants that survive on the story's lines. Only the pipeline uses it, so its
+command lives here, not in the agent instructions.
+
+- **Tool**: <name, or `missing` — then the rest of this section is left out>
+- **Run on chosen files**: `<command, and where the files or classes go in it>`
+- **Report**: <where it lands, and how a surviving mutant is listed — file,
+  line, the change made>
+- **Reaches**: <the part of the code its tests can reach, and what it cannot,
+  e.g. a front end tested only end-to-end>
+- **Needs**: <what must be running first, if anything>
+
 ## End-to-end walkthrough
 
 - **Interface**: <what the system's user drives it through, e.g. the web app
@@ -140,7 +160,7 @@ collection".>
 ## After writing
 
 Show the user a summary — specs root, test levels and any marked `missing`,
-walkthrough interface, any addition you
+the mutation-testing tool or `missing`, walkthrough interface, any addition you
 proposed to the agent instructions, anything you had to guess — and get
 confirmation before continuing to the interview. A wrong specs root discovered
 after twelve documents are written is an annoying thing to fix.
